@@ -1,0 +1,20 @@
+import asyncio, os
+from telethon import TelegramClient
+from telethon.sessions import StringSession
+from telethon.tl.functions.account import UpdateStatusRequest
+
+api_id = int(os.getenv("API_ID"))
+api_hash = os.getenv("API_HASH")
+session = os.getenv("SESSION")
+
+client = TelegramClient(StringSession(session), api_id, api_hash)
+
+async def main():
+    await client.start()
+    print("ONLINE BOT ON!")
+    while True:
+        await client(UpdateStatusRequest(offline=False))
+        await asyncio.sleep(60)
+
+with client:
+    client.loop.run_until_complete(main())
